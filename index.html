@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Spin To Win</title>
+
+<script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+</script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= TOP BAR ================= -->
+
+<div class="topbar">
+
+    <div class="profile"
+    id="profileBtn">
+
+        <div class="avatar"
+        id="avatar">
+            👤
+        </div>
+
+        <div class="name">
+
+            <h3 id="playerName">
+                Player
+            </h3>
+
+            <small>
+                Welcome
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="coinbox">
+
+        🪙
+
+        <span id="coins">
+            0
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= SPINS ================= -->
+
+<div class="spinbox">
+
+    🎡 Daily :
+
+    <span id="dailySpinCount">
+        10
+    </span>
+
+    &nbsp;&nbsp;
+
+    ⭐ Extra :
+
+    <span id="extraSpinCount">
+        0
+    </span>
+
+</div>
+
+
+
+<!-- ================= TITLE ================= -->
+
+<h1 class="title">
+
+🎡 SPIN TO WIN
+
+</h1>
+
+
+
+<!-- ================= WHEEL ================= -->
+
+<div class="wheel-area">
+
+    <div id="pointer">
+    </div>
+
+
+    <canvas
+    id="wheel"
+    width="320"
+    height="320">
+    </canvas>
+
+
+    <button
+    id="centerSpin">
+
+        SPIN
+
+    </button>
+
+</div>
+
+
+
+<button
+id="spinBtn"
+class="spinNow">
+
+🎡 SPIN NOW
+
+</button>
+
+
+
+<!-- ================= MENU ================= -->
+
+<div class="menu">
+
+
+<div class="card"
+id="dailyCheckin">
+
+📅
+
+<br>
+
+<b>
+Daily Check-in
+</b>
+
+<small>
+7 Days Reward
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="jackpotSpin">
+
+🎰
+
+<br>
+
+<b>
+Jackpot Spin
+</b>
+
+<small>
+20 Spins
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="watchAd">
+
+📺
+
+<br>
+
+<b>
+Watch Ad
+</b>
+
+<small>
+Get 3 Spins
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="dailyBonus">
+
+🎁
+
+<br>
+
+<b>
+Daily Bonus
+</b>
+
+<small>
+500 Coins
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="luckyBox">
+
+🎲
+
+<br>
+
+<b>
+Lucky Box
+</b>
+
+<small>
+Watch Ad & Win
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="leaderboardBtn">
+
+🏆
+
+<br>
+
+<b>
+Leaderboard
+</b>
+
+<small>
+Top Players
+</small>
+
+</div>
+
+
+
+<div class="card"
+id="settingsCard">
+
+⚙️
+
+<br>
+
+<b>
+Settings
+</b>
+
+<small>
+Game Settings
+</small>
+
+</div>
+
+
+</div>
+
+
+
+<!-- ================= WALLET ================= -->
+
+<div class="wallet">
+
+<h2>
+Your Wallet
+</h2>
+
+
+<h1>
+
+🪙
+
+<span id="walletCoins">
+0
+</span>
+
+</h1>
+
+
+<h3>
+
+₹
+
+<span id="walletMoney">
+0.00
+</span>
+
+</h3>
+
+
+<button
+id="redeemBtn">
+
+💸 Redeem
+
+</button>
+
+</div>
+
+
+
+<!-- ================= WINNER POPUP ================= -->
+
+<div class="popup"
+id="winnerPopup">
+
+<div class="popupBox">
+
+<h1>
+🎉 Congratulations
+</h1>
+
+
+<h2
+id="winCoins">
+
+0 Coins
+
+</h2>
+
+
+<button
+id="collectBtn">
+
+Collect
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= PROFILE POPUP ================= -->
+
+<div class="popup"
+id="profilePopup">
+
+<div class="popupBox">
+
+<h2>
+👤 My Profile
+</h2>
+
+
+<div
+id="profileAvatarPreview">
+
+👤
+
+</div>
+
+
+<input
+type="text"
+id="playerNameInput"
+placeholder="Enter Name">
+
+
+<h3>
+Choose Avatar
+</h3>
+
+
+<div
+class="avatarOptions">
+
+
+<button class="avatarChoice">
+👤
+</button>
+
+<button class="avatarChoice">
+😎
+</button>
+
+<button class="avatarChoice">
+😀
+</button>
+
+<button class="avatarChoice">
+😇
+</button>
+
+<button class="avatarChoice">
+🦁
+</button>
+
+<button class="avatarChoice">
+🐯
+</button>
+
+<button class="avatarChoice">
+🐼
+</button>
+
+<button class="avatarChoice">
+🐸
+</button>
+
+
+</div>
+
+
+<button
+id="saveProfile">
+
+💾 Save Profile
+
+</button>
+
+
+<button
+id="closeProfile">
+
+❌ Close
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= LEADERBOARD POPUP ================= -->
+
+<div class="popup"
+id="leaderboardPopup">
+
+<div class="popupBox">
+
+<h2>
+🏆 Leaderboard
+</h2>
+
+
+<div
+id="leaderboardList">
+
+</div>
+
+
+<button
+id="closeLeaderboard">
+
+❌ Close
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= REDEEM POPUP ================= -->
+
+<div class="popup"
+id="redeemPopup">
+
+<div class="popupBox">
+
+<h2>
+💰 Redeem Coins
+</h2>
+
+
+<input
+type="text"
+id="upiId"
+placeholder="Enter UPI ID">
+
+
+<select
+id="redeemAmount">
+
+<option value="5">
+₹5 - 100,000 Coins
+</option>
+
+<option value="20">
+₹20 - 400,000 Coins
+</option>
+
+<option value="50">
+₹50 - 1,000,000 Coins
+</option>
+
+<option value="100">
+₹100 - 2,000,000 Coins
+</option>
+
+</select>
+
+
+<button
+id="submitRedeem">
+
+✅ Submit
+
+</button>
+
+
+<button
+id="closeRedeem">
+
+❌ Cancel
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= SETTINGS POPUP ================= -->
+
+<div class="popup"
+id="settingsPopup">
+
+<div class="popupBox">
+
+<h2>
+⚙️ Settings
+</h2>
+
+
+<button
+id="soundBtn">
+
+🔊 Sound : ON
+
+</button>
+
+
+<button
+id="themeBtn">
+
+🌙 Theme
+
+</button>
+
+
+<button
+id="shareBtn">
+
+📤 Share
+
+</button>
+
+
+<button
+id="aboutBtn">
+
+ℹ️ About
+
+</button>
+
+
+<button
+id="privacyBtn">
+
+📜 Privacy
+
+</button>
+
+
+<button
+id="rateBtn">
+
+⭐ Rate App
+
+</button>
+
+<button id="logoutBtn">
+    🚪 Logout
+</button>
+
+
+<button
+id="closeSettings">
+
+❌ Close
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= BOTTOM NAV ================= -->
+
+<div class="bottomNav">
+
+
+<div
+class="navItem active">
+
+🏠
+
+<br>
+
+Home
+
+</div>
+
+
+<div
+class="navItem"
+id="walletNav">
+
+💰
+
+<br>
+
+Wallet
+
+</div>
+
+
+<div
+class="navItem"
+id="leaderNav">
+
+🏆
+
+<br>
+
+Leaderboard
+
+</div>
+
+
+<div
+class="navItem"
+id="profileNav">
+
+👤
+
+<br>
+
+Profile
+
+</div>
+
+
+</div>
+
+
+
+<!-- CONFETTI -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js">
+</script>
+
+
+<!-- MAIN JS -->
+
+<script
+src="script.js">
+</script>
+
+
+</body>
+
+</html>

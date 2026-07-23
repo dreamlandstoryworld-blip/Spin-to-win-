@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Spin To Win - Login</title>
+
+<link rel="stylesheet"
+href="login.css">
+
+</head>
+
+
+<body>
+
+
+<div class="loginBox">
+
+    <div class="logo">
+        🎡
+    </div>
+
+    <h1>
+        SPIN TO WIN
+    </h1>
+
+    <p>
+        Login to continue
+    </p>
+
+
+    <!-- LOGIN FORM -->
+
+    <div id="loginForm">
+
+        <input
+        type="text"
+        id="loginUsername"
+        placeholder="Enter Username">
+
+        <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter Password">
+
+
+        <button
+        id="loginBtn">
+
+            🔐 Login
+
+        </button>
+
+
+        <p class="switchText">
+
+            Don't have an account?
+
+            <span id="showSignup">
+                Sign Up
+            </span>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- SIGNUP FORM -->
+
+    <div id="signupForm"
+    style="display:none;">
+
+        <input
+        type="text"
+        id="signupUsername"
+        placeholder="Create Username">
+
+
+        <input
+        type="password"
+        id="signupPassword"
+        placeholder="Create Password">
+
+
+        <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Confirm Password">
+
+
+        <button
+        id="signupBtn">
+
+            📝 Create Account
+
+        </button>
+
+
+        <p class="switchText">
+
+            Already have an account?
+
+            <span id="showLogin">
+                Login
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <p id="message">
+    </p>
+
+
+</div>
+
+
+<script src="login.js">
+</script>
+
+
+</body>
+
+</html>
